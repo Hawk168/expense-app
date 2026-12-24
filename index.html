@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="記帳">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<title>記帳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="monthBar">
+  <button id="prev" class="round" aria-label="上個月">‹</button>
+  <h1 id="monthName"></h1>
+  <button id="next" class="round" aria-label="下個月">›</button>
+</header>
+
+<main>
+  <section id="view-list">
+    <div class="card totals">
+      <div><span>支出</span><b id="sumOut"></b></div>
+      <div><span>收入</span><b id="sumIn"></b></div>
+      <div><span>結餘</span><b id="sumNet"></b></div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="view-stats" hidden>
+    <div class="card">
+      <div class="cardHead"><h2 id="catTitle"></h2>
+        <div class="seg" id="statType">
+          <button data-type="out" aria-pressed="true">支出</button>
+          <button data-type="in" aria-pressed="false">收入</button>
+        </div>
+      </div>
+      <div id="catBars"></div>
+    </div>
+    <div class="card">
+      <h2 id="trendTitle"></h2>
+      <div id="trend"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" hidden>
+    <div class="card">
+      <h2>備份</h2>
+      <p>資料只存在這支手機裡。刪除 App 或清除 Safari 資料後就找不回來，建議每月備份一次。</p>
+      <p id="backupInfo" class="muted"></p>
+      <button id="btnBackup" class="wide primary">匯出備份檔</button>
+      <button id="btnRestore" class="wide">從備份檔還原</button>
+      <button id="btnCsv" class="wide">匯出 CSV（Excel 可開）</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-view="list" aria-current="page">明細</button>
+  <button id="add" aria-label="新增一筆">＋</button>
+  <button data-view="stats">統計</button>
+  <button data-view="settings">備份</button>
+</nav>
+
+<dialog id="dlg">
+  <form id="form" novalidate>
+    <div class="dlgHead"><button type="button" id="cancel" class="text">取消</button><h2 id="dlgTitle"></h2><button class="text strong">儲存</button></div>
+    <div class="seg" id="formType">
+      <button type="button" data-type="out">支出</button>
+      <button type="button" data-type="in">收入</button>
+    </div>
+    <label class="amount"><span>NT$</span><input id="amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="金額"></label>
+    <div id="cats" role="group" aria-label="分類"></div>
+    <label class="field"><span>日期</span><input type="date" id="date"></label>
+    <label class="field"><span>備註</span><input id="note" maxlength="100" autocomplete="off" placeholder="可不填"></label>
+    <p id="err" role="alert"></p>
+    <button type="button" id="del" class="wide danger">刪除這筆</button>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
